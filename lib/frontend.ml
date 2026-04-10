@@ -241,7 +241,7 @@ module Make(C: S.CONFIGURATION) = struct
       rx_poll nf.t receive_callback >>= fun () ->
       refill_requests nf.t >>= fun () ->
       tx_poll nf.t;
-      Xen_os.Activations.after nf.t.evtchn from >>= fun from ->
+      Mirage_net.Stats.auto_pause nf.t.stats Xen_os.Activations.after nf.t.evtchn from >>= fun from ->
       loop from
     in
     loop Xen_os.Activations.program_start
